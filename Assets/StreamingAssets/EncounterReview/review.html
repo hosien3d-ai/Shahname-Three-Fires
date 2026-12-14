@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شاهنامه | بازبینی قاب بازی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1419;color:#ece7dc;font:16px/1.85 Tahoma,sans-serif;color-scheme:dark}main{max-width:1500px;margin:auto;padding:16px}header,.pn-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:15px}button,select{font:inherit;padding:5px 12px;border:1px solid #52636d;border-radius:7px;background:#17242b;color:inherit}button{cursor:pointer}button:hover,button:focus-visible{border-color:#f7c98a}#open{color:#f7d49f}#shot{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain}small{color:#c0d1d2}
+__STYLES__
+.pn-head strong{margin-left:auto}.pn-head{justify-content:start}.pn-head select{max-width:100%}.pn-view{overflow:auto;display:block;max-height:70dvh;direction:ltr}.pn-view svg{display:block}.preview-notes{max-width:98vw}.pn-body select{width:100%}
+</style>
+<main>
+<header><strong>شاهنامه　 /　 بازبینی قاب بازی</strong><small>برای ادامهٔ بازی، به پنجرهٔ بازی برگردید و دوباره <bdi>F8</bdi> را بزنید.</small><button id="open">نشانه‌گذاری و گزارش</button></header>
+<img id="shot" src="data:image/png;base64,__FRAME__" alt="تصویر ثبت‌شده از اجرای ویندوز">
+</main>
+<script>
+__NOTES__
+const shot=document.getElementById('shot'),button=document.getElementById('open')
+installPreviewNotes({button,key:'shahnameh.windows.encounter.v1',capture:async()=>{
+ await shot.decode()
+ return {width:shot.naturalWidth,height:shot.naturalHeight,image:shot.src,label:'قاب __NUMBER__　 ·　 __STAMP__　 ·　 __BUILD__'}
+},resume:()=>{}})
+document.querySelector(".pn-head strong").textContent="ثبت ایراد تصویری • ادامه در بازی با F8";button.click()
+</script></html>
+
